@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HRMS Portal</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link href="~/lib/toastr/build/toastr.min.css" rel="stylesheet" />
+
+    <style>
+        /* Full page background */
+        body {
+            background: linear-gradient(135deg, #0f766e, #1e3a8a);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Trebuchet MS', 'Calibri', Arial, sans-serif;
+        }
+
+        /* Login card */
+        .login-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            width: 410px;
+            animation: fadeIn 1s ease forwards;
+        }
+
+            .login-card h2 {
+                text-align: center;
+                margin-bottom: 1.5rem;
+                color: #333;
+            }
+
+
+        /* Input styling */
+        .login-card input.form-control {
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+        }
+
+        /* Button styling */
+        .login-card button {
+            width: 100%;
+            border-radius: 5px;
+            padding: 0.75rem;
+            background: #0f766e;
+            border: none;
+            color: #fff;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+            .login-card button:hover {
+                background: #115e59;
+            }
+
+        /* Optional: small footer text */
+        .login-card .footer-text {
+            text-align: center;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        @RenderBody()  <!-- Login form goes here -->
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/toastr/toastr.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

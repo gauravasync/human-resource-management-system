@@ -1,8 +1,302 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "HRMS Portal - Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container-fluid py-4">
+
+    <!-- ==================== Thought of the Day ==================== -->
+    <div class="thought-bar text-white py-2 px-3 mb-4 shadow-sm rounded-3">
+        <marquee behavior="scroll" direction="left" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();">
+            🌟 <strong>Thought of the Day:</strong>
+            "@(ViewBag.Thought?.ThoughtText ?? "Stay positive and keep learning!")"
+            @if (!string.IsNullOrEmpty(ViewBag.Thought?.Modifiedby))
+            {
+                <span> — @ViewBag.Thought.Modifiedby</span>
+            }
+        </marquee>
+    </div>
+
+    <!-- ==================== Carousel / Slider ==================== -->
+    <div id="hrCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+        <div class="carousel-inner rounded-4 shadow-sm overflow-hidden">
+            <div class="carousel-item active">
+                <div class="d-flex justify-content-center align-items-center bg-primary text-white p-5">
+                    <div class="text-center">
+                        <h2 class="fw-bold">Welcome to HRMS Portal</h2>
+                        <p>Manage employees, monitor attendance, and streamline HR operations.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="d-flex justify-content-center align-items-center bg-success text-white p-5">
+                    <div class="text-center">
+                        <h2 class="fw-bold">Leaves Today</h2>
+                        <p>5 employees applied for leave today</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="d-flex justify-content-center align-items-center bg-warning text-dark p-5">
+                    <div class="text-center">
+                        <h2 class="fw-bold">Pending Approvals</h2>
+                        <p>3 requests are pending approval</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#hrCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#hrCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- ==================== Dashboard Welcome Section ==================== -->
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold text-primary">
+            Welcome to <span class="text-dark">HRMS Portal</span>
+        </h1>
+        <p class="lead text-muted mt-3">
+            Manage your employees, monitor attendance, and streamline HR operations — all in one place.
+        </p>
+    </div>
+
+    <!-- ==================== Metric Cards ==================== -->
+    <div class="row text-center g-4 mb-5">
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 rounded-4 p-4 hover-card">
+                <i class="bi bi-people-fill display-4 text-primary mb-2"></i>
+                <h5>Active Employees</h5>
+                <h2 id="activeEmployees" class="fw-bold text-primary">120</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 rounded-4 p-4 hover-card">
+                <i class="bi bi-person-x-fill display-4 text-danger mb-2"></i>
+                <h5>Inactive Employees</h5>
+                <h2 id="inactiveEmployees" class="fw-bold text-danger">15</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 rounded-4 p-4 hover-card">
+                <i class="bi bi-calendar-check-fill display-4 text-success mb-2"></i>
+                <h5>Leaves Today</h5>
+                <h2 id="leavesToday" class="fw-bold text-success">5</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card border-0 shadow-sm h-100 rounded-4 p-4 hover-card">
+                <i class="bi bi-hourglass-split display-4 text-warning mb-2"></i>
+                <h5>Pending Requests</h5>
+                <h2 id="pendingRequests" class="fw-bold text-warning">3</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Quick Access Buttons ==================== -->
+    <div class="row g-4 mb-5 text-center">
+        <div class="col-md-4">
+            <a asp-controller="EmployeeMaster" asp-action="Create" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm hover-btn">
+                <i class="bi bi-person-plus-fill me-2"></i>Employee Master
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="#" class="btn btn-success btn-lg rounded-pill px-5 shadow-sm hover-btn">
+                <i class="bi bi-calendar-check-fill me-2"></i>Attendance
+            </a>
+        </div>
+        <div class="col-md-4">
+            <a href="#" class="btn btn-warning btn-lg rounded-pill px-5 shadow-sm hover-btn">
+                <i class="bi bi-cash-stack me-2"></i>Payroll
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== About Company & Policies ==================== -->
+    <div class="card shadow-lg rounded-4 p-5 mb-5 border-0 position-relative overflow-hidden">
+        <div class="position-absolute top-0 start-0 w-100 h-100"
+             style="background: linear-gradient(120deg, rgba(13,110,253,0.05), rgba(25,135,84,0.05)); z-index: 0;">
+        </div>
+
+        <div class="position-relative z-1">
+            <h4 class="fw-bold mb-4 text-primary border-bottom pb-2">
+                <i class="bi bi-building-fill me-2"></i>About Our Company
+            </h4>
+
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center">
+                    <div class="p-3 bg-white rounded-4 shadow-sm mb-3">
+                        <img src="/images/company.jpg" alt="Company Image"
+                             class="img-fluid rounded-4" style="max-height: 220px; object-fit: cover;">
+                    </div>
+                    <h5 class="fw-bold text-secondary mt-2">XYZ Technologies Pvt. Ltd.</h5>
+                    <p class="text-muted small fst-italic">“Empowering Businesses with Smart HR Solutions”</p>
+                </div>
+
+                <div class="col-md-8">
+                    <p class="text-muted mb-3 lh-lg">
+                        <strong>XYZ Technologies</strong> is a forward-thinking organization that values its people as the foundation of its success.
+                        Through our <strong>HRMS Portal</strong>, we aim to foster transparency, efficiency, and engagement
+                        across every aspect of employee management.
+                    </p>
+
+                    <p class="text-muted mb-3 lh-lg">
+                        Founded in <strong>2010</strong>, we specialize in HR automation, cloud integration, and enterprise digital solutions.
+                        Our mission is to simplify HR operations, enhance workplace culture, and create meaningful employee experiences.
+                    </p>
+
+                    <div class="alert alert-light border-start border-4 border-primary rounded-4 shadow-sm small mb-4">
+                        <i class="bi bi-bullseye text-primary me-2"></i>
+                        <strong>Our Vision:</strong> To be a global leader in HR innovation — where technology meets empathy.
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <div class="bg-light p-3 rounded-4 shadow-sm d-flex align-items-center">
+                                <i class="bi bi-people-fill text-primary fs-4 me-3"></i>
+                                <span class="small fw-semibold text-muted">Inclusive & Innovative Work Culture</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="bg-light p-3 rounded-4 shadow-sm d-flex align-items-center">
+                                <i class="bi bi-mortarboard-fill text-success fs-4 me-3"></i>
+                                <span class="small fw-semibold text-muted">Continuous Learning & Growth</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="bg-light p-3 rounded-4 shadow-sm d-flex align-items-center">
+                                <i class="bi bi-shield-check text-warning fs-4 me-3"></i>
+                                <span class="small fw-semibold text-muted">Fair & Transparent HR Policies</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="bg-light p-3 rounded-4 shadow-sm d-flex align-items-center">
+                                <i class="bi bi-heart-fill text-danger fs-4 me-3"></i>
+                                <span class="small fw-semibold text-muted">Respect, Trust & Collaboration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 alert alert-info rounded-4 shadow-sm mb-0">
+                <i class="bi bi-envelope-fill me-2"></i>
+                For HR support or career inquiries, reach us at
+                <strong>hr@xyztechnologies.com</strong>
+            </div>
+
+            <hr class="my-5 opacity-50">
+
+            <h4 class="fw-bold text-primary mb-3">
+                <i class="bi bi-info-circle-fill me-2"></i>Company Policies & Employee Guidelines
+            </h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-group list-group-flush text-start small">
+                        <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i>Employees must mark attendance before 10:00 AM.</li>
+                        <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i>Leave requests should be submitted in advance.</li>
+                        <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i>Maintain professional dress code and punctuality.</li>
+                        <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i>Handle company assets responsibly.</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <ul class="list-group list-group-flush text-start small">
+                        <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i>Respect confidentiality of company data.</li>
+                        <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i>Zero tolerance for harassment or misconduct.</li>
+                        <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i>Participate actively in feedback and performance reviews.</li>
+                        <li class="list-group-item bg-transparent"><i class="bi bi-check-circle-fill text-success me-2"></i>Uphold company ethics and core values.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert alert-light border-start border-4 border-info rounded-4 shadow-sm mt-4">
+                <i class="bi bi-exclamation-triangle-fill text-info me-2"></i>
+                Please refer to the <strong>Employee Handbook</strong> on the HRMS portal for full policy details.
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== HRMS Description Section ==================== -->
+    <section class="py-5 text-center bg-white rounded-4 shadow-sm mx-3">
+        <div class="container">
+            <h3 class="fw-bold text-primary mb-3">Why Choose Our HRMS Portal?</h3>
+            <p class="text-muted mx-auto" style="max-width: 700px;">
+                Our Human Resource Management System centralizes HR operations — from employee onboarding to payroll and compliance — ensuring efficiency, transparency, and a seamless experience for HR teams and employees alike.
+            </p>
+            <div class="mt-4">
+                <a asp-controller="EmployeeMaster" asp-action="Create" class="btn btn-primary btn-lg rounded-pill px-5 me-2 shadow-sm hover-btn">
+                    <i class="bi bi-person-plus-fill me-2"></i>Get Started
+                </a>
+                <a href="#" class="btn btn-outline-secondary btn-lg rounded-pill px-5 shadow-sm hover-btn">
+                    <i class="bi bi-info-circle me-2"></i>Learn More
+                </a>
+            </div>
+        </div>
+    </section>
 </div>
+
+<!-- ==================== Custom CSS ==================== -->
+<style type="text/css">
+    /* Thought of the Day Bar */
+    .thought-bar {
+        background: linear-gradient(90deg, #0d6efd, #198754, #ffc107);
+        font-size: 1rem;
+        font-weight: 500;
+        letter-spacing: 0.5px;
+        border-left: 5px solid #fff;
+        animation: gradientFlow 6s ease infinite;
+        background-size: 200% 200%;
+    }
+    
+
+    .hover-card:hover {
+        transform: translateY(-6px);
+        transition: all 0.3s ease;
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .hover-btn:hover {
+        transform: scale(1.05);
+        transition: all 0.3s ease;
+    }
+
+    .carousel-inner .carousel-item {
+        min-height: 180px;
+    }
+
+    section {
+        transition: all 0.3s ease-in-out;
+    }
+
+        section:hover {
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+</style>
+
+<!-- ==================== CountUp JS ==================== -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const thoughts = [
+            "Teamwork divides the task and multiplies the success.",
+            "Your work is going to fill a large part of your life — make it meaningful.",
+            "Don't watch the clock; do what it does — keep going.",
+            "Success is the sum of small efforts repeated day in and day out.",
+            "Innovation distinguishes between a leader and a follower. — Steve Jobs"
+        ];
+
+        const randomThought = thoughts[Math.floor(Math.random() * thoughts.length)];
+        document.querySelector(".thought-bar marquee").innerHTML =
+            `🌟 <strong>Thought of the Day:</strong> "${randomThought}"`;
+
+        const active = new CountUp('activeEmployees', 120);
+        const inactive = new CountUp('inactiveEmployees', 15);
+        const leaves = new CountUp('leavesToday', 5);
+        const pending = new CountUp('pendingRequests', 3);
+
+        active.start();
+        inactive.start();
+        leaves.start();
+        pending.start();
+    });
+</script>

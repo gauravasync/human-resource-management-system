@@ -3,48 +3,95 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - WebAppCore</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <title>@ViewData["Title"] - HRMS Portal</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/lib/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/WebAppCore.styles.css" asp-append-version="true" />
+    <link href="~/lib/toastr/build/toastr.min.css" rel="stylesheet" />
 </head>
 <body>
+    <!-- Header / Navbar -->
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-dark bg-primary shadow-sm">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">WebAppCore</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+                <a class="navbar-brand fw-bold text-white" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-person-badge me-2"></i>PeopleUp
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                        aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
-                        </li>
-                    </ul>
+
+                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-end" id="navbarContent">
+                    @inject WebAppCore.Data.DataAccessLayer _dataAccess
+
+                    @{
+                        var userId = Context.Session.GetInt32("USERID");
+
+                        List<MenuMaster> menus = new List<MenuMaster>();
+
+                        if (userId.HasValue)
+                        {
+                            menus = _dataAccess.GetMenusByUser(userId.Value);
+                        }
+
+                        var empName = Context.Session.GetString("EMP_NAME");
+                        var profilePhoto = Context.Session.GetString("ProfilePhoto");
+                    }
+
+
+                    @await Html.PartialAsync("_DynamicMenu", menus)
+
+                    @if (!string.IsNullOrEmpty(empName))
+                    {
+                        <span class="navbar-text text-white ms-3 fw-semibold d-flex align-items-center">
+                            @if (!string.IsNullOrEmpty(profilePhoto))
+                            {
+                                <img src="@profilePhoto"
+                                     alt="Profile"
+                                     class="rounded-circle me-2"
+                                     style="width:32px;height:32px;object-fit:cover;border:2px solid #fff;" />
+                            }
+                            else
+                            {
+                                <i class="bi bi-person-circle me-2 fs-5"></i>
+                            }
+                            @empName
+                        </span>
+                    }
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
+
+    <!-- Main Content -->
+    <div class="container mt-4">
         <main role="main" class="pb-3">
             @RenderBody()
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2027 - WebAppCore - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <!-- Footer -->
+    <footer class="border-top footer text-muted mt-5 py-3 bg-light">
+        <div class="container text-center">
+            &copy; 2025 - <strong>HRMS Portal</strong> -
+            <a asp-area="" asp-controller="Home" asp-action="Privacy" class="text-decoration-none">Privacy</a>
         </div>
     </footer>
+
+    <!-- Scripts -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/toastr/toastr.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
     @await RenderSectionAsync("Scripts", required: false)
+    @await Html.PartialAsync("_ToastrPartial")
 </body>
 </html>

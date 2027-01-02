@@ -1,0 +1,90 @@
+﻿<style>
+    /* Move toastr below top menu */
+    .toast-top-right {
+        top: 80px !important;
+        right: 12px;
+    }
+
+    /* Success message styling */
+    .toast-success {
+        background-color: #28a745 !important; /* vibrant green */
+        color: #fff !important;
+        font-weight: 600;
+        border-left: 5px solid #1e7e34; /* left accent */
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        white-space: nowrap; /* keep in single line */
+        overflow: hidden; /* hide overflow text */
+        text-overflow: ellipsis; /* show "..." if too long */
+    }
+
+        /* Hover effect for success */
+        .toast-success:hover {
+            background-color: #218838 !important; /* darker green */
+            transform: scale(1.05);
+            cursor: pointer;
+        }
+
+    /* Style other toastr types */
+    .toast-error {
+        background-color: #dc3545 !important;
+        color: #fff !important;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .toast-warning {
+        background-color: #ffc107 !important;
+        color: #212529 !important;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .toast-info {
+        background-color: #17a2b8 !important;
+        color: #fff !important;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+</style>
+
+<script>
+    $(function () {
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "timeOut": "5000",
+            "showDuration": "300",
+            "hideDuration": "1000",
+            "showEasing": "swing",
+            "hideEasing": "linear"
+        };
+
+        @if (TempData["SuccessMessage"] != null)
+        {
+                <text>toastr.success('@TempData["SuccessMessage"]');</text>
+        }
+
+        @if (TempData["WarningMessage"] != null)
+        {
+                <text>toastr.warning('@TempData["WarningMessage"]');</text>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+                <text>toastr.error('@TempData["ErrorMessage"]');</text>
+        }
+
+        @if (TempData["InfoMessage"] != null)
+        {
+                <text>toastr.info('@TempData["InfoMessage"]');</text>
+        }
+    });
+</script>

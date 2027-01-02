@@ -1,0 +1,56 @@
+﻿@model WebAppCore.Models.Login
+
+@{
+    Layout = "_Login";
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-wrapper d-flex justify-content-center align-items-center min-vh-100">
+    <div class="login-card p-4 rounded-4 shadow-lg text-center">
+        <div class="mb-4">
+            <i class="bi bi-person-circle text-primary display-4"></i>
+            <h3 class="fw-bold mt-2">HRMS Portal</h3>
+        </div>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+
+        <form asp-controller="Login" asp-action="LoginPost" method="post">
+            <div class="mb-3 text-start">
+                <label asp-for="EMP_CODE" class="form-label fw-semibold"><i class="bi bi-person-fill me-1"></i>Employee Code</label>
+                <input asp-for="EMP_CODE" class="form-control form-control-lg rounded-pill shadow-sm" placeholder="Employee Code" />
+                <span asp-validation-for="EMP_CODE" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label asp-for="Password" class="form-label fw-semibold"><i class="bi bi-lock-fill me-1"></i>Password</label>
+                <input asp-for="Password" type="password" class="form-control form-control-lg rounded-pill shadow-sm" placeholder="Password" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-primary btn-lg shadow-sm rounded-pill">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                </button>
+                <small class="text-muted mt-2">Sign in to continue</small>
+            </div>
+
+            <div class="text-center">
+                <a asp-action="ForgotPassword" class="text-decoration-none text-primary">
+                    <i class="bi bi-question-circle me-1"></i>Forgot password?
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

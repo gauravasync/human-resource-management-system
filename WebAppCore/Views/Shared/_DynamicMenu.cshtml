@@ -1,0 +1,41 @@
+﻿@model IEnumerable<MenuMaster>
+
+<ul class="navbar-nav align-items-center">
+    @foreach (var parent in Model.Where(m => m.ParentMenuId == null))
+    {
+        var children = Model.Where(c => c.ParentMenuId == parent.MenuId).ToList();
+
+        if (children.Count == 0)
+        {
+            <li class="nav-item">
+                <a class="nav-link text-white"
+                   asp-controller="@parent.ControllerName"
+                   asp-action="@parent.ActionName">
+                    <i class="bi @parent.IconClass me-1"></i>
+                    @parent.MenuName
+                </a>
+            </li>
+        }
+        else
+        {
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle text-white" href="#" data-bs-toggle="dropdown">
+                    <i class="bi @parent.IconClass me-1"></i> @parent.MenuName
+                </a>
+
+                <ul class="dropdown-menu">
+                    @foreach (var child in children)
+                    {
+                        <li>
+                            <a class="dropdown-item"
+                               asp-controller="@child.ControllerName"
+                               asp-action="@child.ActionName">
+                                @child.MenuName
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </li>
+        }
+    }
+</ul>
